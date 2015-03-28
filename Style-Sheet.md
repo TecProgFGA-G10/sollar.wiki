@@ -45,6 +45,50 @@ char any_msg;
 int i_nbr;
 ```
 
+# Guidelines
+
++ Write self-documenting code.
+```c
+// Bad:
+t = s + l + b;
+
+// Good:
+total_leaves = small_leaves + large_leaves - small_and_large_leaves;
+```
+
++ Write useful comments.
+```c
+// Bad:
+// increment iLeaves
+leaves = leaves + 1;
+
+// Good:
+// we know there is another tea leaf
+leaves = leaves + 1;
+```
+
++ Do not comment bad code - rewrite it.
+```c
+// Bad:
+// total number of leaves is sum of
+// small and large leaves less the
+// number of leaves that are both
+t = s + l + b;
+
+// Good:
+total_leaves = small_leaves + large_leaves - small_and_large_leaves;
+```
+
++ Do not contradict the code.
+```c
+// Bad:
+// never increment iLeaves!
+leaves = leaves + 1;
+
+// Good:
+// we know there is another tea leaf
+leaves = leaves + 1;
+```
 
 # General Style Issues
 
@@ -87,5 +131,3 @@ as unsigned.
 ```c
 int unsigned age = 1;
 ```
-
-
