@@ -30,7 +30,7 @@ bool is_value_not_null(FTea Tea) {...} /* name makes it clear true means value i
 + Only control variables can be named with just one letter. In these cases the letters “i” and “j” are recommended.
 ```c
 for (int i = 0; i <= lives_left; i++){
-  /* nothing to do */
+    /* nothing to do */
 }
 ```
 
@@ -47,8 +47,13 @@ int i_nbr;
 
 # Comments
 
-+ Make sure to update comments when you change the intent of a piece of code.
++ Remember that comments should augment the code. The code documents the implementation and the comments document the intent. Make sure to update comments when you change the intent of a piece of code.
 + The style for comments is the C89 "/* ... */" style. Don't use C99-style "// ..." comments.
++ The single-line comments should iniciate with lowercase letter. Exceptions are allowed, but avoid them if there is no good reason to.
+```c
+/* this is a single-line comment */
+```
+
 + The preferred style for long (multi-line) comments is:
 ```c
 /*
@@ -60,8 +65,6 @@ int i_nbr;
  * with beginning and ending almost-blank lines.
  */
 ```
-
-
 
 ## Guidelines
 
@@ -118,13 +121,87 @@ leaves = leaves + 1;
 leaves = leaves + 1;
 ```
 
+# Code Formatting
+
+## Braces { }
+
++ When using braces, put the opening brace last on the line with a space before, and put the closing brace first. This applies to all non-function statement blocks (if, switch, for, while, do).
+```c
+if (condition) {
+    /* block code ommited */
+}
+```
++ There is one special case, namely functions: they have the
+opening brace at the beginning of the next line.
+```c
+int function(int parameter)
+{
+    /* body of function */
+}
+```
+
+## If-Else
+
++ Always use braces even if will have just a single statement.
+```c
+if (payment <= AVERAGE_PAYMENT){
+    payment_bonus = payment * 0.10;
+}
+else{
+    payment_bonus = payment * 0.05;
+}
+```
+
++ A multi-way if statement should be indented with each else if indented the same amount as the first if.
+```c
+if(condition) {
+    /* block code ommited */
+}
+else if(another_condition) {
+    /* block code ommited */
+}
+else {
+    /* block code ommited */
+}
+```
+
+## Tabs
+
++ Indent code by execution block.
++ Use tabs, not spaces, for whitespace at the beginning of a line. Set your tab size to 4 characters. However, spaces are sometimes necessary and allowed for keeping code aligned regardless of the number of spaces in a tab; e.g. when aligning code following non-tab characters.
+
+## Switch Statements
+
++ Must be used the double-indenting in the case labels.
++ Except for empty cases (multiple cases having identical code), switch case statements should explicitly label that a case falls through to the next case. Either include a break or a falls-through comment in each case. Other code control-transfer commands (return, continue, etc.) are fine as well.
++ Always have a default case, and include a break within.
+```c
+switch (condition) {
+    case 1:
+        ...
+        // falls through
+    case 2:
+        ...
+        break;
+    case 3:
+        ...
+        return;
+    case 4:
+    case 5:
+        ...
+        break;
+    default:
+        break;
+}
+```
+
 # General Style Issues
 
 + Do not use magic numbers. Declare a constant to be used instead of a number.`
 ```c
 const int unsigned MONTHS_QUANTITY = 12;
 for (i = 0; i < MONTHS_QUANTITY ; i++){
-  anual_salary = anual_salary + salary;
+    anual_salary = anual_salary + salary;
 }
 ```
 
@@ -134,13 +211,13 @@ int lives_left = 0;
 char player_name[SIZE_TEXT_FIELD] = {};
 ```
 
-+ Declare the variables near to the use, trying to reduce the distance between the declaration and the use.
++ Minimize dependency distance. When code depends on a variable having a certain value, try to set that variable's value right before using it.
 ```c
 for (int i = 0; i <= [10]; i++){
-  int number = 0; /* value setted only for initialization */
+    int number = 0; /* value setted only for initialization */
 
-  printf(“Type a number: ”);
-  scanf(“%d”, &number);
+    printf(“Type a number: ”);
+    scanf(“%d”, &number);
 }
 ```
 
@@ -154,8 +231,39 @@ const double WALL_HEIGHT = 3.14; /* width in meters */
 double const PAYMENT;
 ```
 
-+ Always when the variable will not assume negative values, it must be declared
++ Wherever the variable will not assume negative values, it must be declared
 as unsigned.
 ```c
 int unsigned age = 1;
+```
+
++ Split methods into sub-methods where possible.
++ In function declarations or function call sites, do not add a space between the function's name and the parentheses that precedes the argument list.
++ Address compiler warnings. Compiler warning messages mean something is not as it should be. Fix what the compiler is complaining about.
++ Leave a blank line at the end of the file. All .c and .h files should include a blank line to play nice with gcc.
++ Enforce encapsulation with the protection keywords. Class members should be declared private unless they are part of the public interface to the class.
++ Use const wherever possible. Particularly on reference parameters and class methods. const is documentation as much as it is a compiler directive.
++ Use intermediate variables to simplify complicated expressions. If you have a complicated expression, it can be easier to understand if you split it into sub-expressions that are assigned to intermediate variables with names describing the meaning of the sub-expression within the parent expression.
+```c
+/* Bháskara */
+/* Delta calculation */
+double delta = pow(primary_term) ­ 4 * quadratic_term * independent_term;
+
+/* x’ calculation */
+double x1 = (­primary_term + sqrt(delta)) /
+(2 * quadratic_term);
+
+/* x’’ calculation */
+double x2 = (­primary_term ­ sqrt(delta)) /
+(2 * quadratic_term);
+```
+
++ When declaring pointer data or a function that returns a pointer type, the preferred use of '*' is adjacent to the data name or function name and not adjacent to the type name.
+```c
+/* correct pointer data declaration */
+int *variable = NULL;
+
+/* incorrect declarations */
+int* another_variable
+int * still_another_variable
 ```
