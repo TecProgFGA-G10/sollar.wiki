@@ -29,7 +29,7 @@ bool is_value_not_null(FTea Tea) {...} /* name makes it clear true means value i
 
 + Only control variables can be named with just one letter. In these cases the letters “i” and “j” are recommended.
 ```c
-for (int i = 0; i <= lives_left; i++){
+for (int i = 0; i <= lives_left; i++) {
     /* nothing to do */
 }
 ```
@@ -144,10 +144,10 @@ int function(int parameter)
 
 + Always use braces even if will have just a single statement.
 ```c
-if (payment <= AVERAGE_PAYMENT){
+if (payment <= AVERAGE_PAYMENT) {
     payment_bonus = payment * 0.10;
 }
-else{
+else {
     payment_bonus = payment * 0.05;
 }
 ```
@@ -200,7 +200,7 @@ switch (condition) {
 + Do not use magic numbers. Declare a constant to be used instead of a number.`
 ```c
 const int unsigned MONTHS_QUANTITY = 12;
-for (i = 0; i < MONTHS_QUANTITY ; i++){
+for (i = 0; i < MONTHS_QUANTITY ; i++) {
     anual_salary = anual_salary + salary;
 }
 ```
@@ -213,7 +213,7 @@ char player_name[SIZE_TEXT_FIELD] = {};
 
 + Minimize dependency distance. When code depends on a variable having a certain value, try to set that variable's value right before using it.
 ```c
-for (int i = 0; i <= [10]; i++){
+for (int i = 0; i <= [10]; i++) {
     int number = 0; /* value setted only for initialization */
 
     printf(“Type a number: ”);
