@@ -123,6 +123,75 @@ leaves = leaves + 1;
 
 # Code Formatting
 
+## Spaces
+
++ Do not use spaces after function names.
+```c
+/* this is the wrong manner */
+funcao (an_parameter, another_parameter);
+
+/* this is the correct manner */
+funcao(a_parameter, another_parameter);
+```
+
++ Use a space after these keywords: 
+**if**, **switch**, **case**, **for**, **do**, **while**.
+
++ Do not use space after keyword that look somewhat like functions. E.g.: 
+**sizeof**, **typeof**, **alignof**, or **\__attribute\__**.
+
++ Do not add spaces around (inside) parenthesized expressions.
+```c
+/* the wrong manner */
+s = sizeof( struct file );
+
+/* the correct manner */
+s = sizeof(struct file);
+```
+
++ When declaring pointer data or a function that returns a pointer type, the preferred use of '*' is adjacent to the data name or function name and not adjacent to the type name.
+```c
+/* correct pointer data declaration */
+int *a_variable = NULL;
+
+/* incorrect pointer data declarations */
+int* another_variable
+int * still_another_variable
+```
+
++ Use one space around (on each side of) most binary and ternary operators.
+```c
+/*
+ * Some binary and ternary operators:
+ *        =  +  -  <  >  *  /  %  |  &  ^  <=  >=  ==  !=  ?
+ *\
+```
+
++ Spaces can not be used after the unary operators.
+```c
+/*
+ * Some unary operators:
+ *        &  *  +  -  ~  !  sizeof  typeof  alignof  __attribute__  defined
+ *\
+```
+
++ Spaces can not be used before the postfix/prefix increment and decrement unary operators.
+```c
+/* the wrong manners *\
+i ++;
+i --;
+++ 1;
+-- 1;
+
+/* the correct manners *\
+i++;
+i--;
+++1;
+--1;
+```
+
++ Spaces can not be used around the "." and "->" structure member operators.
+
 ## Braces { }
 
 + When using braces, put the opening brace last on the line with a space before, and put the closing brace first. This applies to all non-function statement blocks (if, switch, for, while, do).
@@ -139,6 +208,8 @@ int function(int parameter)
     /* body of function */
 }
 ```
+
++ Do not leave trailing whitespace at the ends of lines.
 
 ## If-Else
 
@@ -256,14 +327,4 @@ double x1 = (­primary_term + sqrt(delta)) /
 /* x’’ calculation */
 double x2 = (­primary_term ­ sqrt(delta)) /
 (2 * quadratic_term);
-```
-
-+ When declaring pointer data or a function that returns a pointer type, the preferred use of '*' is adjacent to the data name or function name and not adjacent to the type name.
-```c
-/* correct pointer data declaration */
-int *variable = NULL;
-
-/* incorrect declarations */
-int* another_variable
-int * still_another_variable
 ```
