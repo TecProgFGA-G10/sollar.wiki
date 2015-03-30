@@ -154,10 +154,10 @@ else {
 
 + A multi-way if statement should be indented with each else if indented the same amount as the first if.
 ```c
-if(condition) {
+if (condition) {
     /* block code ommited */
 }
-else if(another_condition) {
+else if (another_condition) {
     /* block code ommited */
 }
 else {
