@@ -1,5 +1,5 @@
 ## Descrição das variáveis - Sollar
-a
+b
 ### Sollar/data/Collision.h
 
     caixaColisao - /* collision box with an array of 8 x,y,z points*/ - collision_box
