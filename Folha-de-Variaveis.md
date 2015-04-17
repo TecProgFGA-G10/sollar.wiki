@@ -2,7 +2,9 @@
 
 ### Sollar/data/Collision.h
 
-    caixaColisao - /* box of collision */ - collision_box
+    caixaColisao - /* collision box with an array of 8 x,y,z points*/ - collision_box
+    ponto - /* point with information of x,y and z axis */ - point
+    posicao - /* position of the point */ - position
     c - /* pointer to collision box */ - box
     pontos - /* points of the shape */ - points
     modelo - /* draws the model*/ - model
@@ -19,7 +21,6 @@
     tmpX - /* temporary variable x */ -
     tmpY - /* temporary variable y */ -
     tmpZ - /* temporary variable z */ -
-    posicao - /* position of the point */ - position
     item - /* game item */ - game_item
     caixaColisao a - /* first collision box /* - first_collision_box
     caixaColisao b - /* second collision box /* - second_collision_box
@@ -38,6 +39,7 @@
     MODELO_EXPLOSAO, texturaExplosao, explosao
 
 ### Sollar/Game.h
+    caixaColisao - /* collision box with an array of 8 x,y,z points*/ - collision_box
     GAME_H
     Texture *texturaFundo, char *filePath1, &texturaFundo->texID
     GL_TEXTURE_2D, texturaFundo->texID
@@ -240,6 +242,7 @@
 
 ### Sollar/data/Game_Ship_Main.c
 
+    caixaColisao - /* collision box with an array of 8 x,y,z points*/ - collision_box
     void desenhaGameOver(void);
     void atualizarEstados(void);
     void trataTeclas(void);
@@ -321,6 +324,7 @@
 
 ### Sollar/data/Meteor.h
 
+    caixaColisao - /* collision box with an array of 8 x,y,z points*/ - collision_box
     define METEORO_H
     GLMmodel **meteoro
     itemDeJogo *meteoros
@@ -384,7 +388,8 @@
     float z;
     GLMmodel *modelo;
     ponto posicao;
-    caixaColisao colisao;
+    caixaColisao - /* collision box with an array of 8 x,y,z points*/ - collision_box
+    colisao;
     ponto posicaoAnterior;
     int visivel;
     float aceleracao;
@@ -419,7 +424,8 @@
     itemDeJogo *item
     Texture *texturaTiro, char *filePath
     itemDeJogo *tiros, Texture texturaTiro, GLMmodel *tiro
-    caixaColisao *colisaoTiroDefault
+    caixaColisao - /* collision box with an array of 8 x,y,z points*/ - collision_box
+    *colisaoTiroDefault
     itemDeJogo *tiros
 
 ## Descrição das variáveis - PostWar
