@@ -1,6 +1,6 @@
 ## Descrição das variáveis - Sollar
 
-### Sollar/data/Colisao.h
+### Sollar/data/Collision.h
 
     caixaColisao - /* box of collision */ - collision_box
     c - /* pointer to collision box */ - box
@@ -24,7 +24,7 @@
     caixaColisao a - /* first collision box /* - first_collision_box
     caixaColisao b - /* second collision box /* - second_collision_box
 
-### Sollar/data/Explosao.h
+### Sollar/data/Explosion.h
 
     itemDeJogo *explosoes
     NUM_MAX_METEOROS
@@ -70,7 +70,7 @@
     caixaColisao *colisaoTiroDefault,
     itemDeJogo *tiros
 
-### Sollar/data/GerenciadorAudio
+### Sollar/data/Audio_Manager.h
 
     GERENCIADOR_AUDIO_H
     int audio_rate
@@ -82,7 +82,7 @@
     MODELO_TIRO
     musica
     
-### Sollar/data/GerenciadorGrafico.h
+### Sollar/data/Display_Manager.h
 
     GERENCIADOR_GRAFICO_H
     int argc,char **argv
@@ -238,7 +238,7 @@
     GLMmodel *model, char *filename, GLuint mode
     char *filename, int *width, int *height
 
-### Sollar/data/jogoNaveMain.c
+### Sollar/data/Game_Ship_Main.c
 
     void desenhaGameOver(void);
     void atualizarEstados(void);
@@ -319,7 +319,7 @@
     vida = 3;
     gameOverSelecionado = CONTINUAR;
 
-### Sollar/data/Meteoro.h
+### Sollar/data/Meteor.h
 
     define METEORO_H
     GLMmodel **meteoro
@@ -334,14 +334,14 @@
     Texture texturaMetoro,
     GLMmodel *meteoro
 
-### Sollar/data/Nave.h
+### Sollar/data/Ship.h
 
     define NAVE_H
     itemDeJogo *nave
     int scala = 0;
     Texture *texturaNave, char* filePath
 
-### Sollar/data/SolarUtil.h
+### Sollar/data/Solar_Utilities.h
 
     define SOLAR_UTIL_H
     define NUM_MAX_TIROS 10 /* max numbers of shoots */
@@ -409,7 +409,7 @@
     GLuint Width;
     GLuint Bpp;
 
-### Sollar/data/tiros.h
+### Sollar/data/Shots.h
 
     define TIROS_H
     int c;
