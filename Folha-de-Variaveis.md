@@ -1,6 +1,6 @@
 ## Descrição das variáveis - Sollar
 
-### Sollar/data/Collision.h
+### Sollar/src/Collision.h
 
     caixaColisao - /* collision box with an array of 8 x,y,z points*/ - collision_box
     ponto - /* point with information of x,y and z axis */ - point
@@ -25,7 +25,7 @@
     caixaColisao a - /* first collision box /* - first_collision_box
     caixaColisao b - /* second collision box /* - second_collision_box
 
-### Sollar/data/Explosion.h
+### Sollar/src/Explosion.h
 
     itemDeJogo *explosoes
     NUM_MAX_METEOROS
@@ -38,7 +38,7 @@
     GLMmodel *explosao
     MODELO_EXPLOSAO, texturaExplosao, explosao
 
-### Sollar/Game.h
+### Sollar/src/Game.h
     caixaColisao - /* collision box with an array of 8 x,y,z points*/ - collision_box
     GAME_H
     Texture *texturaFundo, char *filePath1, &texturaFundo->texID
@@ -72,7 +72,7 @@
     caixaColisao *colisaoTiroDefault,
     itemDeJogo *tiros
 
-### Sollar/data/Audio_Manager.h
+### Sollar/src/Audio_Manager.h
 
     GERENCIADOR_AUDIO_H
     int audio_rate
@@ -84,7 +84,7 @@
     MODELO_TIRO
     musica
     
-### Sollar/data/Display_Manager.h
+### Sollar/src/Display_Manager.h
 
     GERENCIADOR_GRAFICO_H
     int argc,char **argv
@@ -108,7 +108,7 @@
     Texture texturaFundo
     MINIMO_X*5, MAXIMO_Y*5
 
-### Sollar/data/glm.c
+### Sollar/src/glm.c
 
     T(x) (model->triangles[(x)])
     GLuint index;
@@ -197,7 +197,7 @@
     GLfloat u[3];
     GLfloat v[3];
 
-### Sollar/data/glm.h
+### Sollar/src/glm.h
 
     char *name;           /* name of material    */
     GLfloat diffuse[4];   /* diffuse component   */
@@ -240,7 +240,7 @@
     GLMmodel *model, char *filename, GLuint mode
     char *filename, int *width, int *height
 
-### Sollar/data/Game_Ship_Main.c
+### Sollar/src/Game_Ship_Main.c
 
     caixaColisao - /* collision box with an array of 8 x,y,z points*/ - collision_box
     void desenhaGameOver(void);
@@ -322,7 +322,7 @@
     vida = 3;
     gameOverSelecionado = CONTINUAR;
 
-### Sollar/data/Meteor.h
+### Sollar/src/Meteor.h
 
     caixaColisao - /* collision box with an array of 8 x,y,z points*/ - collision_box
     define METEORO_H
@@ -338,14 +338,14 @@
     Texture texturaMetoro,
     GLMmodel *meteoro
 
-### Sollar/data/Ship.h
+### Sollar/src/Ship.h
 
     define NAVE_H
     itemDeJogo *nave
     int scala = 0;
     Texture *texturaNave, char* filePath
 
-### Sollar/data/Solar_Utilities.h
+### Sollar/src/Solar_Utilities.h
 
     define SOLAR_UTIL_H
     define NUM_MAX_TIROS 10 /* max numbers of shoots */
@@ -414,7 +414,7 @@
     GLuint Width;
     GLuint Bpp;
 
-### Sollar/data/Shots.h
+### Sollar/src/Shots.h
 
     define TIROS_H
     int c;
@@ -427,6 +427,17 @@
     caixaColisao - /* collision box with an array of 8 x,y,z points*/ - collision_box
     *colisaoTiroDefault
     itemDeJogo *tiros
+
+### Sollar/src/logger.c
+buf - buffer
+t - time_in_seconds
+stat - file_status /* to know if a file was created */
+struct stat - struct status /* name of the struct that inform the status */
+arquivo - filename
+linha - line
+log - log_file /* pointer to the log file */
+p - char_pointer /* pointer to actual char in a text */
+r - new_char /* the new char that will replace the actual char */
 
 ## Descrição das variáveis - PostWar
 
